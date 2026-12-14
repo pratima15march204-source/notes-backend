@@ -1,0 +1,19 @@
+const express = require("express");
+const router = express.Router();
+const checkTitle = require("../middlewares/note.checkTitlemiddleware");
+
+const {  createNote,
+         getAllNotes,
+          getNoteById,
+          updateNote,
+          deleteNote
+          } = require("../controllers/note.controller");
+
+router.post("/", checkTitle, createNote);
+router.get("/", getAllNotes);
+router.get("/:id", getNoteById);
+router.put("/:id", updateNote);
+router.delete("/:id", deleteNote);
+
+
+module.exports = router;
